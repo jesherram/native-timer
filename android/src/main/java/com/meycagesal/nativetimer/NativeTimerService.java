@@ -1,6 +1,7 @@
 package com.meycagesal.nativetimer;
 
 import android.app.Notification;
+import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.app.Service;
@@ -82,8 +83,34 @@ public class NativeTimerService extends Service {
         Log.d(TAG, "Service created");
         instance = this;
         handler = new Handler(Looper.getMainLooper());
-        // ✅ Canal ya creado por Capacitor, no necesitamos crearlo aquí
-        Log.d(TAG, "Using notification channel created by Capacitor: " + CHANNEL_ID);
+        ensureNotificationChannel();
+    }
+
+    /**
+     * Creates the notification channel if it doesn't already exist.
+     * Required on API 26+. Safe to call multiple times — the system ignores
+     * subsequent calls for an existing channel ID.
+     * This is a safety fallback in case Capacitor hasn't created the channel yet.
+     */
+    private void ensureNotificationChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+            if (nm != null && nm.getNotificationChannel(CHANNEL_ID) == null) {
+                Log.d(TAG, "Creating notification channel: " + CHANNEL_ID);
+                NotificationChannel channel = new NotificationChannel(
+                        CHANNEL_ID,
+                        "Work Session Timer",
+                        NotificationManager.IMPORTANCE_LOW
+                );
+                channel.setDescription("Shows the active work session timer");
+                channel.setShowBadge(false);
+                channel.enableVibration(false);
+                channel.setSound(null, null);
+                nm.createNotificationChannel(channel);
+            } else {
+                Log.d(TAG, "Notification channel already exists: " + CHANNEL_ID);
+            }
+        }
     }
 
     @Override

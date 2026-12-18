@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Required to call startForeground() on all API levels -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
+    <!--
+        Required on Android 14+ (API 34+).
+        FOREGROUND_SERVICE_SPECIAL_USE covers timer / work-session use cases that
+        do not map to a more specific type. Declare the reason in the Play Store
+        data-safety form when submitting.
+    -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
+    <application>
+        <!--
+            android:foregroundServiceType="specialUse" is mandatory on Android 14+.
+            Without it, startForeground() throws
+            CannotPostForegroundServiceNotificationException.
+        -->
+        <service
+            android:name=".NativeTimerService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse" />
+    </application>
+
+</manifest>
