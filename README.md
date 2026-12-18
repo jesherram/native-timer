@@ -67,8 +67,8 @@ ios/
 
 | Platform | Minimum Version |
 |----------|----------------|
-| Capacitor | 8.0.0+ |
-| iOS | 15.0+ (Live Activities require 16.2+) |
+| Capacitor | 9.0.0+ |
+| iOS | 16.0+ (Live Activities require 16.2+) |
 | Android | API 26+ (Android 8.0) |
 | Xcode | 16+ |
 | Node.js | 18+ |

@@ -13,7 +13,7 @@ Pod::Spec.new do |s|
   s.source = { :git => 'https://github.com/jesherram/native-timer.git', :tag => s.version.to_s }
   s.source_files = 'ios/Core/**/*.{swift,h,m,c,cc,mm,cpp}', 'ios/Plugin/**/*.{swift,h,m,c,cc,mm,cpp}'
 
-  s.ios.deployment_target = '15.0'
+  s.ios.deployment_target = '16.0'
   s.dependency 'Capacitor'
   s.swift_version = '5.1'
   

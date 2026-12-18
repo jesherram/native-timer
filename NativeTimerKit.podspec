@@ -8,7 +8,7 @@ Pod::Spec.new do |s|
   s.source = { :git => 'https://github.com/jesherram/native-timer.git', :tag => s.version.to_s }
   s.source_files = 'ios/LiveActivities/**/*.{swift,h,m,c,cc,mm,cpp}'
 
-  s.ios.deployment_target = '15.0'
+  s.ios.deployment_target = '16.0'
   s.dependency 'Jesushr0013NativeTimer'
   s.swift_version = '5.1'
   
