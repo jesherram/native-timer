@@ -1,6 +1,6 @@
 # @jesushr0013/native-timer
 
-A Capacitor 8+ plugin for **work shift time tracking** (jornada laboral) with **Android Foreground Service** and **iOS Live Activities** (Dynamic Island + Lock Screen).
+A Capacitor 9 plugin (Capacitor 8: use `8.2.x`) for **work shift time tracking** (jornada laboral) with **Android Foreground Service** and **iOS Live Activities** (Dynamic Island + Lock Screen).
 
 The widget displays a live "Jornada Activa" (Active Shift) timer designed specifically for tracking work hours.
 
@@ -16,6 +16,7 @@ The widget displays a live "Jornada Activa" (Active Shift) timer designed specif
 - [Android Setup](#android-setup)
 - [Usage](#usage)
 - [API Reference](#api-reference)
+- [Upgrading to v9 (Capacitor 9)](#upgrading-to-v9-capacitor-9)
 - [Upgrading from v8.1.x to v8.2.1](#upgrading-from-v81x-to-v821)
 - [Troubleshooting](#troubleshooting)
 - [License](#license)
@@ -63,6 +64,18 @@ ios/
 
 ---
 
+## Version compatibility
+
+| Plugin version | npm tag | Capacitor |
+|----------------|---------|-----------|
+| `9.x` (currently `9.0.0-beta.1`) | `capacitor-9` | 9.0.0+ |
+| `8.2.x` | `latest` | 8.x |
+| `7.0.x` | `capacitor-7` | 7.x |
+
+> **Beta:** `9.0.0-beta.1` is published under the `capacitor-9` tag, so `npm install @jesushr0013/native-timer` still installs the Capacitor 8 build until `9.0.0` is released.
+
+---
+
 ## Requirements
 
 | Platform | Minimum Version |
@@ -80,7 +93,11 @@ ios/
 ### Step 1: Install the npm package
 
 ```bash
-npm install @jesushr0013/native-timer
+# Capacitor 9 (beta)
+npm install @jesushr0013/native-timer@capacitor-9
+
+# Capacitor 8
+npm install @jesushr0013/native-timer@8.2.2
 ```
 
 ### Step 2: Sync with native platforms
@@ -587,6 +604,35 @@ const listener = await NativeTimer.addListener('timerUpdate', (data) => {
 Removes all registered listeners.
 
 **Returns:** `Promise<void>`
+
+---
+
+## Upgrading to v9 (Capacitor 9)
+
+### What changed
+
+| Area | v8.2.x | v9.x |
+|------|--------|------|
+| Capacitor | 8.x | 9.0.0+ |
+| iOS minimum | 15.0 | 16.0 |
+| Android `minSdk` | 24 | 26 |
+| Android Gradle Plugin | 8.13 | 9.4.1 |
+| Swift Package Manager | `capacitor-swift-pm` | `ionic-team/capacitor` (source package) |
+
+The plugin API (`startTimer`, `stopTimer`, Live Activities, etc.) is unchanged. No code changes are needed in your app besides migrating the app itself to Capacitor 9 (see the [official guide](https://capacitorjs.com/docs/updating/9-0)).
+
+### Upgrade steps
+
+```bash
+# 1. Migrate your app to Capacitor 9 first (npx cap migrate), then:
+npm install @jesushr0013/native-timer@capacitor-9
+
+# 2. Sync and reinstall pods
+npx cap sync
+cd ios/App && pod install --repo-update
+```
+
+If you use the Widget Extension via Swift Package Manager, make sure the `NativeTimerKit` / plugin package is resolved against Capacitor 9 and the extension's deployment target is iOS 16.0+.
 
 ---
 
